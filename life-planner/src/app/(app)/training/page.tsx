@@ -6,6 +6,7 @@ export const metadata: Metadata = { title: "Training" };
 export default function Page() {
   return (
     <ComingSoon
+      tone="blush"
       title="Training"
       phase={5}
       subtitle="Runs, strength and the road to 21k."

@@ -27,11 +27,12 @@ export function InboxView() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Inbox" subtitle="Everything you caught. Give each one a home." />
+      <PageHeader title="Inbox" emoji="🪶" subtitle="Everything you caught. Give each one a home." />
 
       {items.length === 0 && !inbox.isLoading ? (
-        <Card>
+        <Card tone="blush">
           <EmptyState
+            tone="blush"
             icon={<Inbox size={22} />}
             title="Inbox zero"
             line="Type anything in the box at the top — “dentist Tue 4pm”, “email Rachel about the site” — and it lands here."
@@ -101,28 +102,28 @@ function InboxCard({
       className="card p-4"
     >
       <div className="flex items-start gap-2">
-        <p dir="auto" className="min-w-0 flex-1 pt-1 text-[0.98rem] text-navy">
+        <p dir="auto" className="min-w-0 flex-1 pt-1 text-[0.98rem] text-ink">
           {item.text}
         </p>
-        <button aria-label="Delete" onClick={onDone} className="grid size-9 place-items-center rounded-full text-faint hover:bg-clay-soft hover:text-clay">
+        <button aria-label="Delete" onClick={onDone} className="grid size-9 place-items-center rounded-full text-faint hover:bg-blush-soft hover:text-blush-deep">
           <Trash2 size={16} />
         </button>
       </div>
       {item.parsed_date && (
-        <Chip className="mt-1.5 bg-court-soft text-court">
+        <Chip className="mt-1.5 bg-sage-soft text-sage-deep">
           <CalendarClock size={12} /> {friendlyDay(item.parsed_date)}
           {item.parsed_time && ` · ${shortTime(item.parsed_time)}`}
         </Chip>
       )}
 
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <ModeBtn active={mode === "day"} onClick={() => setMode(mode === "day" ? null : "day")} icon={<CalendarPlus size={16} />}>
+        <ModeBtn tone="sage" active={mode === "day"} onClick={() => setMode(mode === "day" ? null : "day")} icon={<CalendarPlus size={16} />}>
           Task on a day
         </ModeBtn>
-        <ModeBtn active={mode === "calendar"} onClick={() => setMode(mode === "calendar" ? null : "calendar")} icon={<CalendarClock size={16} />}>
+        <ModeBtn tone="sky" active={mode === "calendar"} onClick={() => setMode(mode === "calendar" ? null : "calendar")} icon={<CalendarClock size={16} />}>
           Calendar
         </ModeBtn>
-        <ModeBtn active={mode === "project"} onClick={() => setMode(mode === "project" ? null : "project")} icon={<FolderPlus size={16} />}>
+        <ModeBtn tone="lavender" active={mode === "project"} onClick={() => setMode(mode === "project" ? null : "project")} icon={<FolderPlus size={16} />}>
           Project
         </ModeBtn>
       </div>
@@ -150,7 +151,7 @@ function InboxCard({
                         onClick={() => setDate(d)}
                         className={clsx(
                           "min-h-9 rounded-full px-3 text-xs font-semibold",
-                          d === date ? "bg-court text-white" : "bg-mist text-navy",
+                          d === date ? "bg-sage-deep text-white" : "bg-mist text-ink",
                         )}
                       >
                         {friendlyDay(d).replace(/ \d+ \w+$/, "")}
@@ -179,7 +180,7 @@ function InboxCard({
                       <button
                         key={m}
                         onClick={() => setDuration(m)}
-                        className={clsx("min-h-9 flex-1 rounded-full text-xs font-semibold", m === duration ? "bg-court text-white" : "bg-mist")}
+                        className={clsx("min-h-9 flex-1 rounded-full text-xs font-semibold", m === duration ? "bg-sage-deep text-white" : "bg-mist")}
                       >
                         {m < 60 ? `${m} min` : `${m / 60} h`}
                       </button>
@@ -193,7 +194,7 @@ function InboxCard({
                 <div className="space-y-2">
                   <div className="flex flex-wrap gap-1.5">
                     {projects.map((p) => (
-                      <button key={p.id} dir="auto" onClick={() => toProject(p)} className="min-h-9 rounded-full bg-mist px-3 text-sm font-medium hover:bg-court-soft">
+                      <button key={p.id} dir="auto" onClick={() => toProject(p)} className="min-h-9 rounded-full bg-mist px-3 text-sm font-medium hover:bg-sage-soft">
                         {p.name}
                       </button>
                     ))}
@@ -229,13 +230,31 @@ function InboxCard({
   );
 }
 
-function ModeBtn({ active, onClick, icon, children }: { active: boolean; onClick: () => void; icon: React.ReactNode; children: React.ReactNode }) {
+const MODE_TONE: Record<"sage" | "sky" | "lavender", { on: string; off: string }> = {
+  sage: { on: "bg-sage-deep text-white", off: "bg-sage-soft text-sage-deep" },
+  sky: { on: "bg-sky-deep text-white", off: "bg-sky-soft text-sky-deep" },
+  lavender: { on: "bg-lavender-deep text-white", off: "bg-lavender-soft text-lavender-deep" },
+};
+
+function ModeBtn({
+  tone,
+  active,
+  onClick,
+  icon,
+  children,
+}: {
+  tone: keyof typeof MODE_TONE;
+  active: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <button
       onClick={onClick}
       className={clsx(
-        "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[0.75rem] font-semibold leading-tight transition sm:flex-row sm:gap-1.5 sm:text-[0.8rem]",
-        active ? "bg-court text-white" : "bg-court-soft text-court hover:bg-[#d9e8de]",
+        "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[0.75rem] font-semibold leading-tight transition sm:flex-row sm:gap-1.5 sm:text-[0.8rem]",
+        active ? MODE_TONE[tone].on : MODE_TONE[tone].off,
       )}
     >
       {icon}
@@ -272,17 +291,18 @@ function Projects({ t }: { t: ReturnType<typeof useTasks> }) {
         </form>
       )}
       {t.projects.length === 0 ? (
-        <Card>
-          <EmptyState title="No projects yet" line="Group related tasks — “Bread Club website”, “Bagrut prep” — and file Inbox thoughts into them." />
+        <Card tone="lavender">
+          <EmptyState tone="lavender" icon={<FolderPlus size={22} />} title="No projects yet" line="Group related tasks — “Bread Club website”, “Bagrut prep” — and file Inbox thoughts into them." />
         </Card>
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {t.projects.map((p) => {
             const list = t.tasks.filter((x) => x.project_id === p.id && !x.done);
             const done = t.tasks.filter((x) => x.project_id === p.id && x.done).length;
             return (
               <Card
                 key={p.id}
+                tone="lavender"
                 title={<span dir="auto">{p.name}</span>}
                 action={
                   <span className="flex items-center gap-1">

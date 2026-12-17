@@ -6,16 +6,11 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function LoginPage() {
   return (
-    <main className="relative grid min-h-dvh place-items-center overflow-hidden px-5">
-      {/* court lines */}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden>
-        <defs>
-          <pattern id="court" width="220" height="220" patternUnits="userSpaceOnUse">
-            <path d="M0 110H220M110 0V220" stroke="#2F6B4F" strokeWidth="2" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#court)" />
-      </svg>
+    <main className="dreamy relative grid min-h-dvh place-items-center overflow-hidden px-5">
+      {/* soft floating circles */}
+      <div aria-hidden className="absolute -left-20 top-10 size-72 rounded-full bg-white/40 blur-2xl" />
+      <div aria-hidden className="absolute -right-16 bottom-10 size-80 rounded-full bg-lavender/40 blur-3xl" />
+      <div aria-hidden className="absolute left-1/3 top-2/3 size-40 rounded-full bg-sky/40 blur-2xl" />
       <Suspense>
         <LoginCard />
       </Suspense>

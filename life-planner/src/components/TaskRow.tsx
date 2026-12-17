@@ -48,7 +48,7 @@ export function TaskRow({
           <p
             className={clsx(
               "truncate text-[0.95rem] transition-colors",
-              task.done ? "text-faint line-through decoration-court/50" : "text-navy",
+              task.done ? "text-faint line-through decoration-sage-deep/50" : "text-ink",
             )}
           >
             {/* dir=auto on an inline span: Hebrew reads right-to-left but the list stays aligned */}
@@ -76,10 +76,10 @@ export function TaskRow({
           onClick={() => onChange({ priority: !task.priority })}
           className={clsx(
             "grid size-10 place-items-center rounded-full transition",
-            task.priority ? "text-[#b8c934]" : "text-[#c9cdd6] hover:text-muted",
+            task.priority ? "text-butter-deep" : "text-[#D9D3DF] hover:text-muted",
           )}
         >
-          <Star size={18} fill={task.priority ? "#D8F04A" : "none"} strokeWidth={task.priority ? 2.2 : 1.8} />
+          <Star size={18} fill={task.priority ? "#F6DF84" : "none"} strokeWidth={task.priority ? 2.2 : 1.8} />
         </button>
         <button
           aria-label="More"
@@ -115,7 +115,7 @@ function MenuBtn({ children, onClick, danger }: { children: React.ReactNode; onC
       onClick={onClick}
       className={clsx(
         "inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-semibold",
-        danger ? "bg-clay-soft text-clay" : "bg-mist text-navy",
+        danger ? "bg-blush-soft text-blush-deep" : "bg-white text-ink shadow-sm",
       )}
     >
       {children}
@@ -135,7 +135,7 @@ export function AddTask({ onAdd, placeholder = "Add a task" }: { onAdd: (title: 
       }}
       className="mt-1 flex items-center gap-3 py-1"
     >
-      <span className="grid size-[26px] place-items-center rounded-full border-2 border-dashed border-[#c9cdd6] text-faint">+</span>
+      <span className="grid size-[26px] place-items-center rounded-full border-2 border-dashed border-[#D9D3DF] text-faint">+</span>
       <input
         value={v}
         onChange={(e) => setV(e.target.value)}

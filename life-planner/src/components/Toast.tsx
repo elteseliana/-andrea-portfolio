@@ -16,7 +16,7 @@ export function ToastHost() {
   useEffect(() => {
     push = (t) => {
       const id = Date.now() + Math.random();
-      setItems((s) => [...s.slice(-2), { ...t, id }]);
+      setItems([{ ...t, id }]); // newest only, so toasts never pile up over buttons
       setTimeout(() => setItems((s) => s.filter((x) => x.id !== id)), 3200);
     };
     return () => {
@@ -25,7 +25,7 @@ export function ToastHost() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex flex-col items-center gap-2 px-4 md:bottom-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-28 z-[60] flex flex-col items-center gap-2 px-4 md:bottom-6">
       <AnimatePresence>
         {items.map((t) => (
           <motion.div
@@ -34,9 +34,9 @@ export function ToastHost() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 500, damping: 32 }}
-            className="pointer-events-auto flex items-center gap-3 rounded-full bg-navy px-4 py-2.5 text-sm text-white shadow-[var(--shadow-lift)]"
+            className="pointer-events-auto flex items-center gap-3 rounded-full border border-white bg-white/90 px-4 py-2.5 text-sm font-medium text-ink shadow-[var(--shadow-lift)] backdrop-blur-xl"
           >
-            <span className="grid size-5 place-items-center rounded-full bg-ball text-navy">
+            <span className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-sage to-sage-deep text-white">
               <Check size={13} strokeWidth={3} />
             </span>
             <span dir="auto">{t.text}</span>
@@ -46,7 +46,7 @@ export function ToastHost() {
                   t.action!.run();
                   setItems((s) => s.filter((x) => x.id !== t.id));
                 }}
-                className="font-semibold text-ball"
+                className="rounded-full bg-blush-soft px-2.5 py-0.5 font-semibold text-blush-deep"
               >
                 {t.action.label}
               </button>

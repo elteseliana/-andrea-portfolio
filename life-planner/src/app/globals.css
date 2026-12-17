@@ -1,39 +1,51 @@
 @import "tailwindcss";
 
-/* ── Tennis-club palette ──────────────────────────────────────────────── */
+/* ── Soft & dreamy palette ─────────────────────────────────────────────
+   Pastels on warm cream. Each has -soft (backgrounds) and -deep (text/icons). */
 @theme {
-  --color-paper: #fafaf7;
+  --color-paper: #fbf8f4;
   --color-card: #ffffff;
-  --color-line: #e8e7e0;
-  --color-mist: #f1f1ec;
+  --color-line: #eee8e1;
+  --color-mist: #f5f0ea;
 
-  --color-court: #2f6b4f;
-  --color-court-dark: #24543e;
-  --color-court-soft: #e6efe9;
+  --color-ink: #3b3650;
+  --color-muted: #827c93;
+  --color-faint: #ada8ba;
 
-  --color-navy: #1b2a4a;
-  --color-muted: #5d6880;
-  --color-faint: #8d96a8;
+  --color-sage: #8fb394;
+  --color-sage-soft: #e7f0e4;
+  --color-sage-deep: #4f7356;
+  --color-sage-ink: #3f5e45;
 
-  --color-ball: #d8f04a;
-  --color-ball-soft: #f3fbc8;
+  --color-blush: #f0b8be;
+  --color-blush-soft: #fcebec;
+  --color-blush-deep: #b4606d;
 
-  --color-clay: #c2623f;
-  --color-clay-soft: #f8e9e2;
+  --color-butter: #f6df84;
+  --color-butter-soft: #fff7da;
+  --color-butter-deep: #9c7a1c;
+
+  --color-lavender: #bdb3e6;
+  --color-lavender-soft: #efecfa;
+  --color-lavender-deep: #6c60a6;
+
+  --color-sky: #a9cde6;
+  --color-sky-soft: #e6f1f9;
+  --color-sky-deep: #4a7b9d;
 
   /* calendar categories */
-  --color-cat-school: #3d6fa6;
-  --color-cat-training: #2f6b4f;
-  --color-cat-business: #b5852a;
-  --color-cat-people: #b4587a;
-  --color-cat-rest: #6f6aa3;
+  --color-cat-school: #4a7b9d;
+  --color-cat-training: #4f7356;
+  --color-cat-business: #9c7a1c;
+  --color-cat-people: #b4606d;
+  --color-cat-rest: #6c60a6;
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-card: 16px;
-  --shadow-card: 0 1px 2px rgb(27 42 74 / 0.04), 0 4px 16px rgb(27 42 74 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(27 42 74 / 0.06), 0 10px 30px rgb(27 42 74 / 0.1);
+  --radius-card: 24px;
+  --shadow-card: 0 1px 2px rgb(59 54 80 / 0.03), 0 8px 28px rgb(120 100 140 / 0.08);
+  --shadow-lift: 0 4px 10px rgb(59 54 80 / 0.06), 0 18px 40px rgb(120 100 140 / 0.16);
 }
 
 @layer base {
@@ -43,10 +55,17 @@
   }
   body {
     background: var(--color-paper);
-    color: var(--color-navy);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     overscroll-behavior-y: none;
     overflow-x: clip;
+    /* soft glows: sage top-left, blush top-right, butter low-left, lavender low-right */
+    background-image:
+      radial-gradient(38rem 28rem at -8% -6%, rgb(207 228 203 / 0.75), transparent 70%),
+      radial-gradient(34rem 26rem at 108% 0%, rgb(250 214 218 / 0.7), transparent 70%),
+      radial-gradient(30rem 24rem at 0% 100%, rgb(255 240 190 / 0.55), transparent 70%),
+      radial-gradient(32rem 26rem at 100% 100%, rgb(226 220 247 / 0.6), transparent 70%);
+    background-attachment: fixed;
   }
   input,
   textarea,
@@ -69,16 +88,28 @@
     }
   }
   ::selection {
-    background: var(--color-ball);
-    color: var(--color-navy);
+    background: var(--color-blush);
+    color: var(--color-ink);
   }
 }
 
 @layer components {
   .card {
-    background: var(--color-card);
+    background: rgb(255 255 255 / 0.82);
+    border: 1px solid rgb(255 255 255 / 0.9);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  /* pastel tints for cards */
+  .tone-sage { background: linear-gradient(150deg, #f1f7ef, #ffffffd9 70%); }
+  .tone-blush { background: linear-gradient(150deg, #fdf0f1, #ffffffd9 70%); }
+  .tone-butter { background: linear-gradient(150deg, #fffaea, #ffffffd9 70%); }
+  .tone-lavender { background: linear-gradient(150deg, #f4f1fc, #ffffffd9 70%); }
+  .tone-sky { background: linear-gradient(150deg, #eef6fb, #ffffffd9 70%); }
+  .dreamy {
+    background: linear-gradient(125deg, #dcebd8 0%, #f8dfe2 52%, #fbefc4 100%);
   }
   .title-serif {
     font-family: var(--font-serif);
@@ -87,9 +118,9 @@
   }
   .field {
     width: 100%;
-    border-radius: 12px;
+    border-radius: 16px;
     border: 1px solid var(--color-line);
-    background: white;
+    background: rgb(255 255 255 / 0.9);
     padding: 0.65rem 0.85rem;
     outline: none;
     transition:
@@ -97,8 +128,8 @@
       box-shadow 0.15s;
   }
   .field:focus {
-    border-color: var(--color-court);
-    box-shadow: 0 0 0 3px rgb(47 107 79 / 0.15);
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 4px rgb(143 179 148 / 0.22);
   }
   .label {
     display: block;

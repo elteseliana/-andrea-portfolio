@@ -1,7 +1,7 @@
 "use client";
 import confetti from "canvas-confetti";
 
-const COLORS = ["#D8F04A", "#2F6B4F", "#1B2A4A", "#FFFFFF"];
+const COLORS = ["#F0B8BE", "#8FB394", "#F6DF84", "#BDB3E6", "#A9CDE6"];
 
 /** A small, quick burst — for finishing a goal, a challenge day, all of today's tasks. */
 export function celebrate(origin?: { x: number; y: number }) {

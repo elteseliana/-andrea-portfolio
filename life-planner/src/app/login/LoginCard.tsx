@@ -34,15 +34,15 @@ export function LoginCard() {
   }
 
   return (
-    <div className="card relative w-full max-w-sm p-8 text-center">
+    <div className="card relative w-full max-w-sm !rounded-[32px] p-8 text-center">
       <div className="mx-auto mb-5 w-fit">
-        <Logo size={56} />
+        <Logo size={64} />
       </div>
-      <h1 className="title-serif text-4xl text-navy">Life Planner</h1>
-      <p className="mt-2 text-sm text-muted">Everything, in one calm place.</p>
+      <h1 className="title-serif text-4xl text-ink">Life Planner</h1>
+      <p className="mt-2 text-sm text-muted">Everything, in one soft, calm place.</p>
 
       {error && (
-        <p className="mt-5 rounded-xl bg-clay-soft px-3 py-2 text-sm text-clay">
+        <p className="mt-5 rounded-2xl bg-blush-soft px-3 py-2 text-sm text-blush-deep">
           {ERRORS[error] ?? "Something went wrong. Try again?"}
         </p>
       )}
@@ -50,7 +50,7 @@ export function LoginCard() {
       <button
         onClick={signIn}
         disabled={busy}
-        className="mt-7 flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-line bg-white px-5 font-semibold text-navy shadow-sm transition hover:shadow-md active:scale-[0.98] disabled:opacity-60"
+        className="mt-7 flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-line bg-white px-5 font-semibold text-ink shadow-sm transition hover:shadow-md active:scale-[0.98] disabled:opacity-60"
       >
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden>
           <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />

@@ -1,5 +1,5 @@
 "use client";
-import { CalendarDays, Download, ExternalLink, LogOut, RefreshCw } from "lucide-react";
+import { CalendarDays, Croissant, Download, ExternalLink, Flame, HeartPulse, Hourglass, Link2, LogOut, RefreshCw, Wallet } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { clearDeviceCache } from "@/components/Providers";
 import { toast } from "@/components/Toast";
@@ -14,9 +14,9 @@ import type { BreadPrices } from "@/lib/types";
 
 function Row({ title, hint, children }: { title: ReactNode; hint?: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 border-b border-line py-3.5 last:border-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div className="flex flex-col gap-2 border-b border-white py-3.5 last:border-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className="min-w-0">
-        <p className="font-medium text-navy">{title}</p>
+        <p className="font-medium text-ink">{title}</p>
         {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
       </div>
       <div className="shrink-0 sm:w-56">{children}</div>
@@ -26,9 +26,9 @@ function Row({ title, hint, children }: { title: ReactNode; hint?: ReactNode; ch
 
 function ToggleRow({ title, hint, checked, onChange }: { title: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b border-line py-3.5 last:border-0">
+    <div className="flex items-center justify-between gap-4 border-b border-white py-3.5 last:border-0">
       <div>
-        <p className="font-medium text-navy">{title}</p>
+        <p className="font-medium text-ink">{title}</p>
         {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
       </div>
       <Toggle checked={checked} onChange={onChange} label={title} />
@@ -109,9 +109,9 @@ export function SettingsView() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Settings" subtitle="Only you can see any of this." />
+      <PageHeader title="Settings" emoji="🌿" subtitle="Only you can see any of this." />
 
-      <Card title="Body & nutrition">
+      <Card tone="blush" icon={<HeartPulse size={15} />} title="Body & nutrition">
         <Row
           title="First day of last period"
           hint={cd ? `Today is cycle day ${cd} · ${cd <= 14 ? "flax + pumpkin seeds" : "evening primrose oil"}` : "Sets the seed protocol by cycle day"}
@@ -126,7 +126,7 @@ export function SettingsView() {
         />
       </Card>
 
-      <Card title="Shabbat">
+      <Card tone="butter" icon={<Flame size={15} />} title="Shabbat">
         <ToggleRow
           title="Shabbat mode"
           hint="No reminders from candle-lighting until havdalah (Ra'anana times). Friday shows “Prep for Sunday”."
@@ -135,7 +135,7 @@ export function SettingsView() {
         />
       </Card>
 
-      <Card title="Countdowns">
+      <Card tone="blush" icon={<Hourglass size={15} />} title="Countdowns">
         <Row title="Race name">
           <input
             className="field"
@@ -153,7 +153,7 @@ export function SettingsView() {
         </Row>
       </Card>
 
-      <Card title="Money">
+      <Card tone="butter" icon={<Wallet size={15} />} title="Money">
         <ToggleRow
           title="Live exchange rate"
           hint={
@@ -177,7 +177,7 @@ export function SettingsView() {
         )}
       </Card>
 
-      <Card title="The Bread Club prices">
+      <Card tone="butter" icon={<Croissant size={15} />} title="The Bread Club prices">
         <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
           {BREAD.map((b) => (
             <div key={b.key}>
@@ -206,13 +206,13 @@ export function SettingsView() {
         </div>
       </Card>
 
-      <Card title="Google Calendar">
+      <Card tone="sky" icon={<CalendarDays size={15} />} title="Google Calendar">
         <div className="flex items-start gap-3">
-          <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-court-soft text-court">
+          <div className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-sky-deep shadow-sm">
             <CalendarDays size={20} />
           </div>
           <div className="text-sm">
-            <p className="font-medium text-navy">{email ?? "Signed in with Google"}</p>
+            <p className="font-medium text-ink">{email ?? "Signed in with Google"}</p>
             <p className="mt-0.5 text-muted">
               Calendar access was granted when you signed in. Choosing your main and family calendars arrives with sync in Phase 2.
             </p>
@@ -220,22 +220,22 @@ export function SettingsView() {
         </div>
       </Card>
 
-      <Card title="Links">
+      <Card tone="lavender" icon={<Link2 size={15} />} title="Links">
         <div className="flex flex-wrap gap-2">
           <a href={LINKS.dailyFuel} target="_blank" rel="noreferrer">
-            <Chip className="min-h-9 px-3.5 text-sm text-navy">
+            <Chip className="min-h-9 bg-white px-3.5 text-sm text-ink shadow-sm">
               My Daily Fuel <ExternalLink size={13} />
             </Chip>
           </a>
           <a href={LINKS.breadClub} target="_blank" rel="noreferrer">
-            <Chip className="min-h-9 px-3.5 text-sm text-navy">
+            <Chip className="min-h-9 bg-white px-3.5 text-sm text-ink shadow-sm">
               The Bread Club site <ExternalLink size={13} />
             </Chip>
           </a>
         </div>
       </Card>
 
-      <Card title="Your data">
+      <Card tone="sage" icon={<Download size={15} />} title="Your data">
         <p className="mb-3 text-sm text-muted">Download everything in the planner.</p>
         <div className="flex flex-wrap gap-2">
           <Button variant="soft" onClick={() => doExport("json")} disabled={!!exporting}>

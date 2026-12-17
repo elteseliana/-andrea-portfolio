@@ -1,7 +1,7 @@
 /* Life Planner service worker — makes the app open fast and work offline.
    Pages: network first, falls back to the last copy. Static files: cache first.
    Your data itself is cached separately (IndexedDB) by the app. */
-const VERSION = "lp-v1";
+const VERSION = "lp-v2";
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const PRECACHE = ["/offline.html", "/icons/icon-192.png", "/icons/icon-512.png"];

@@ -19,12 +19,15 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type NavItem = { href: string; label: string; icon: LucideIcon };
-export type NavGroup = { title: string; items: NavItem[] };
+import type { Tone } from "@/components/ui";
+
+export type NavItem = { href: string; label: string; icon: LucideIcon; tone?: Tone };
+export type NavGroup = { title: string; tone: Tone; items: NavItem[] };
 
 export const NAV: NavGroup[] = [
   {
     title: "Every day",
+    tone: "sage",
     items: [
       { href: "/", label: "Today", icon: Sun },
       { href: "/plan", label: "Plan", icon: CalendarDays },
@@ -34,6 +37,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Grow",
+    tone: "lavender",
     items: [
       { href: "/habits", label: "Habits", icon: Grid3x3 },
       { href: "/routines", label: "Routines", icon: ListChecks },
@@ -44,6 +48,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Body",
+    tone: "blush",
     items: [
       { href: "/training", label: "Training", icon: Dumbbell },
       { href: "/nutrition", label: "Nutrition", icon: Salad },
@@ -51,6 +56,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Work & money",
+    tone: "butter",
     items: [
       { href: "/money", label: "Money", icon: Wallet },
       { href: "/bread-club", label: "Bread Club", icon: Croissant },
@@ -61,12 +67,20 @@ export const NAV: NavGroup[] = [
   },
 ];
 
-export const SETTINGS_ITEM: NavItem = { href: "/settings", label: "Settings", icon: Settings };
+export const SETTINGS_ITEM: NavItem = { href: "/settings", label: "Settings", icon: Settings, tone: "sky" };
 
 /** The four tabs on the phone's bottom bar (the fifth is "More"). */
 export const PHONE_TABS = ["/", "/plan", "/habits", "/nutrition"];
 
-export const ALL_ITEMS: NavItem[] = [...NAV.flatMap((g) => g.items), SETTINGS_ITEM];
+/** Every page, each tagged with its section's pastel. */
+export const ALL_ITEMS: NavItem[] = [
+  ...NAV.flatMap((g) => g.items.map((i) => ({ ...i, tone: g.tone }))),
+  SETTINGS_ITEM,
+];
+
+export function toneFor(href: string): Tone {
+  return ALL_ITEMS.find((i) => i.href === href)?.tone ?? "sage";
+}
 
 export function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");

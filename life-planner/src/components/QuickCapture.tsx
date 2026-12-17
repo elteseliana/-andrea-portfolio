@@ -36,8 +36,10 @@ export function QuickCapture() {
 
   return (
     <form onSubmit={submit} className="relative">
-      <div className="card flex items-center gap-2 py-1.5 pl-4 pr-1.5 focus-within:shadow-[0_0_0_3px_rgb(47_107_79/0.15),var(--shadow-card)]">
-        <Feather size={18} className="shrink-0 text-court" aria-hidden />
+      <div className="card flex items-center gap-2 !rounded-full py-1.5 pl-2 pr-1.5 transition-shadow focus-within:shadow-[0_0_0_4px_rgb(240_184_190/0.3),var(--shadow-card)]">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blush-soft text-blush-deep" aria-hidden>
+          <Feather size={17} />
+        </span>
         <input
           ref={inputRef}
           value={text}
@@ -57,7 +59,7 @@ export function QuickCapture() {
               exit={{ scale: 0.6, opacity: 0 }}
               type="submit"
               aria-label="Save to Inbox"
-              className="grid size-10 shrink-0 place-items-center rounded-full bg-court text-white"
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-blush to-blush-deep text-white shadow-[0_4px_12px_rgb(180_96_109/0.3)]"
             >
               <ArrowUp size={18} strokeWidth={2.5} />
             </motion.button>
@@ -70,7 +72,7 @@ export function QuickCapture() {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-1.5 flex items-center gap-1.5 pl-4 text-xs text-court"
+            className="mt-1.5 flex items-center gap-1.5 pl-5 text-xs font-medium text-sage-deep"
           >
             <CalendarClock size={13} />
             {friendlyDay(parsed.date)}
