@@ -10,7 +10,7 @@ export function Countdown({
   date,
   icon,
   href,
-  tone = "blush",
+  tone = "rose",
 }: {
   label: string;
   date: string;

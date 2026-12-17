@@ -4,19 +4,19 @@ import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-export type Tone = "sage" | "blush" | "butter" | "lavender" | "sky";
+export type Tone = "green" | "rose" | "gold" | "plum" | "blue";
 
 /** Background + icon colours for each pastel. */
 export const TONE: Record<Tone, { soft: string; deep: string; card: string }> = {
-  sage: { soft: "bg-sage-soft", deep: "text-sage-deep", card: "tone-sage" },
-  blush: { soft: "bg-blush-soft", deep: "text-blush-deep", card: "tone-blush" },
-  butter: { soft: "bg-butter-soft", deep: "text-butter-deep", card: "tone-butter" },
-  lavender: { soft: "bg-lavender-soft", deep: "text-lavender-deep", card: "tone-lavender" },
-  sky: { soft: "bg-sky-soft", deep: "text-sky-deep", card: "tone-sky" },
+  green: { soft: "bg-green-soft", deep: "text-green-deep", card: "tone-green" },
+  rose: { soft: "bg-rose-soft", deep: "text-rose-deep", card: "tone-rose" },
+  gold: { soft: "bg-gold-soft", deep: "text-gold-deep", card: "tone-gold" },
+  plum: { soft: "bg-plum-soft", deep: "text-plum-deep", card: "tone-plum" },
+  blue: { soft: "bg-blue-soft", deep: "text-blue-deep", card: "tone-blue" },
 };
 
 /** A little round pastel bubble holding an icon. */
-export function IconBubble({ tone = "sage", children, size = "md" }: { tone?: Tone; children: ReactNode; size?: "sm" | "md" | "lg" }) {
+export function IconBubble({ tone = "green", children, size = "md" }: { tone?: Tone; children: ReactNode; size?: "sm" | "md" | "lg" }) {
   return (
     <span
       className={clsx(
@@ -37,24 +37,31 @@ export function PageHeader({
   title,
   subtitle,
   action,
-  emoji,
 }: {
   title: string;
   subtitle?: ReactNode;
   action?: ReactNode;
-  emoji?: string;
 }) {
   return (
     <header className="mb-5 flex items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="title-serif flex items-center gap-2 text-[2.3rem] leading-none text-ink md:text-[2.8rem]">
-          {title}
-          {emoji && <span className="text-[1.6rem] md:text-[2rem]" aria-hidden>{emoji}</span>}
-        </h1>
+        <h1 className="title-serif text-[2.4rem] leading-none text-ink md:text-[2.9rem]">{title}</h1>
+        <Flourish />
         {subtitle && <p className="mt-2 text-sm text-muted">{subtitle}</p>}
       </div>
       {action}
     </header>
+  );
+}
+
+/** A small hand-drawn sprig under page titles. */
+export function Flourish({ className }: { className?: string }) {
+  return (
+    <svg width="96" height="14" viewBox="0 0 96 14" aria-hidden className={clsx("mt-1.5 text-green", className)}>
+      <path d="M2 7c18-4 30 4 46 0s28-4 46 0" stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+      <path d="M48 7c-3-4-7-5-10-4 2 3 6 4 10 4zm0 0c3-4 7-5 10-4-2 3-6 4-10 4z" fill="#d595a0" />
+      <circle cx="48" cy="7" r="1.8" fill="#cfa756" />
+    </svg>
   );
 }
 
@@ -80,7 +87,7 @@ export function Card({
           {title && (
             <h2 className="flex items-center gap-2.5 text-[0.98rem] font-semibold text-ink">
               {icon && (
-                <IconBubble tone={tone ?? "sage"} size="sm">
+                <IconBubble tone={tone ?? "green"} size="sm">
                   {icon}
                 </IconBubble>
               )}
@@ -107,10 +114,10 @@ export function Button({ variant = "primary", size = "md", className, ...rest }:
       className={clsx(
         "inline-flex select-none items-center justify-center gap-1.5 rounded-full font-semibold transition active:scale-[0.97] disabled:opacity-50",
         size === "md" ? "min-h-11 px-5 text-sm" : "min-h-9 px-3.5 text-[0.8rem]",
-        variant === "primary" && "bg-sage-deep text-white shadow-[0_6px_16px_rgb(79_115_86/0.25)] hover:bg-sage-ink",
-        variant === "soft" && "bg-sage-soft text-sage-deep hover:bg-[#d8e8d5]",
+        variant === "primary" && "bg-green-deep text-[#fffcf5] shadow-[0_4px_12px_rgb(47_79_60/0.25)] hover:bg-green-ink",
+        variant === "soft" && "bg-green-soft text-green-deep hover:bg-[#d6e0cc]",
         variant === "ghost" && "text-muted hover:bg-mist hover:text-ink",
-        variant === "danger" && "text-blush-deep hover:bg-blush-soft",
+        variant === "danger" && "text-rose-deep hover:bg-rose-soft",
         className,
       )}
     />
@@ -119,7 +126,7 @@ export function Button({ variant = "primary", size = "md", className, ...rest }:
 
 export function EmptyState({
   icon,
-  tone = "sage",
+  tone = "green",
   title,
   line,
   actionLabel,
@@ -141,7 +148,7 @@ export function EmptyState({
           </IconBubble>
         </div>
       )}
-      <p className="title-serif text-[1.45rem] text-ink">{title}</p>
+      <p className="title-serif text-[1.5rem] text-ink">{title}</p>
       <p className="mt-1 max-w-xs text-sm text-muted">{line}</p>
       {actionLabel && onAction && (
         <Button className="mt-4" onClick={onAction}>
@@ -177,15 +184,15 @@ export function CheckButton({
       className={clsx(
         "grid shrink-0 place-items-center rounded-full border-2 transition-colors",
         checked
-          ? "border-transparent bg-gradient-to-br from-sage to-sage-deep shadow-[0_3px_10px_rgb(79_115_86/0.3)]"
-          : "border-[#D9D3DF] bg-white hover:border-sage",
+          ? "border-green-deep bg-green-deep shadow-[0_3px_10px_rgb(47_79_60/0.25)]"
+          : "border-[#cfc3ad] bg-card hover:border-green-deep",
       )}
       style={{ width: size, height: size }}
     >
       <motion.svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="none">
         <motion.path
           d="M5 12.5l4.5 4.5L19 7.5"
-          stroke="#FFFFFF"
+          stroke="#F4EAD0"
           strokeWidth={3.2}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -216,33 +223,37 @@ export function Toggle({
       onClick={() => onChange(!checked)}
       className={clsx(
         "relative h-7 w-12 shrink-0 rounded-full transition-colors",
-        checked ? "bg-gradient-to-r from-sage to-sage-deep" : "bg-[#E2DCE6]",
+        checked ? "bg-green-deep" : "bg-[#ddd2bf]",
       )}
     >
       <motion.span
         layout
         transition={{ type: "spring", stiffness: 600, damping: 34 }}
-        className={clsx("absolute top-1 size-5 rounded-full bg-white shadow", checked ? "right-1" : "left-1")}
+        className={clsx("absolute top-1 size-5 rounded-full bg-[#fffcf5] shadow", checked ? "right-1" : "left-1")}
       />
     </button>
   );
 }
 
 const BAR: Record<Tone, string> = {
-  sage: "from-sage to-[#b9d4a8]",
-  blush: "from-blush to-[#f6cfa8]",
-  butter: "from-butter to-[#f3c77a]",
-  lavender: "from-lavender to-blush",
-  sky: "from-sky to-lavender",
+  green: "#2f4f3c",
+  rose: "#a24d5d",
+  gold: "#b38a3a",
+  plum: "#6d2f52",
+  blue: "#3f5694",
 };
 
 /** A progress bar that fills smoothly. */
-export function Progress({ value, className, tone = "sage" }: { value: number; className?: string; tone?: Tone }) {
+export function Progress({ value, className, tone = "green" }: { value: number; className?: string; tone?: Tone }) {
   const pct = Math.max(0, Math.min(1, value)) * 100;
   return (
-    <div className={clsx("h-2.5 overflow-hidden rounded-full bg-mist", className)}>
+    <div className={clsx("h-2.5 overflow-hidden rounded-full border border-line bg-mist", className)}>
       <motion.div
-        className={clsx("h-full rounded-full bg-gradient-to-r", BAR[tone])}
+        className="h-full rounded-full"
+        style={{
+          backgroundColor: BAR[tone],
+          backgroundImage: "repeating-linear-gradient(115deg, rgb(255 252 245 / 0.22) 0 6px, transparent 6px 12px)",
+        }}
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}

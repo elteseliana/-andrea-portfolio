@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Plan" };
 export default function Page() {
   return (
     <ComingSoon
-      tone="sage"
+      tone="green"
       title="Plan"
       phase={2}
       subtitle="Day, week and month — calendar and tasks together."

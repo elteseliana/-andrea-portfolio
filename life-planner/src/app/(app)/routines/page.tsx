@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Routines" };
 export default function Page() {
   return (
     <ComingSoon
-      tone="lavender"
+      tone="plum"
       title="Routines"
       phase={5}
       subtitle="Checklists that reset themselves."

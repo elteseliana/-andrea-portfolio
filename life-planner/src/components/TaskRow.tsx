@@ -48,7 +48,7 @@ export function TaskRow({
           <p
             className={clsx(
               "truncate text-[0.95rem] transition-colors",
-              task.done ? "text-faint line-through decoration-sage-deep/50" : "text-ink",
+              task.done ? "text-faint line-through decoration-green-deep/50" : "text-ink",
             )}
           >
             {/* dir=auto on an inline span: Hebrew reads right-to-left but the list stays aligned */}
@@ -76,7 +76,7 @@ export function TaskRow({
           onClick={() => onChange({ priority: !task.priority })}
           className={clsx(
             "grid size-10 place-items-center rounded-full transition",
-            task.priority ? "text-butter-deep" : "text-[#D9D3DF] hover:text-muted",
+            task.priority ? "text-gold-deep" : "text-[#D9D3DF] hover:text-muted",
           )}
         >
           <Star size={18} fill={task.priority ? "#F6DF84" : "none"} strokeWidth={task.priority ? 2.2 : 1.8} />
@@ -115,7 +115,7 @@ function MenuBtn({ children, onClick, danger }: { children: React.ReactNode; onC
       onClick={onClick}
       className={clsx(
         "inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-semibold",
-        danger ? "bg-blush-soft text-blush-deep" : "bg-white text-ink shadow-sm",
+        danger ? "bg-rose-soft text-rose-deep" : "bg-card text-ink shadow-sm",
       )}
     >
       {children}

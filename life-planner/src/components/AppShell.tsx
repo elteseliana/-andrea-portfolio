@@ -12,11 +12,11 @@ import { QuickCapture } from "./QuickCapture";
 import { TONE, type Tone } from "./ui";
 
 const DOT: Record<Tone, string> = {
-  sage: "bg-sage",
-  blush: "bg-blush",
-  butter: "bg-butter",
-  lavender: "bg-lavender",
-  sky: "bg-sky",
+  green: "bg-green",
+  rose: "bg-rose",
+  gold: "bg-gold",
+  plum: "bg-plum",
+  blue: "bg-blue",
 };
 
 function useInboxCount() {
@@ -29,7 +29,7 @@ function Badge({ n, className }: { n: number; className?: string }) {
   return (
     <span
       className={clsx(
-        "min-w-5 rounded-full bg-blush px-1.5 text-center text-[0.7rem] font-bold leading-5 text-white",
+        "min-w-5 rounded-full bg-rose px-1.5 text-center text-[0.7rem] font-bold leading-5 text-[#fffcf5]",
         className,
       )}
     >
@@ -45,7 +45,7 @@ function SideLink({ item, tone, active, badge }: { item: NavItem; tone: Tone; ac
       href={item.href}
       className={clsx(
         "relative flex items-center gap-3 rounded-2xl px-2.5 py-1.5 text-[0.9rem] transition",
-        active ? "bg-white font-semibold text-ink shadow-[var(--shadow-card)]" : "text-muted hover:bg-white/60 hover:text-ink",
+        active ? "bg-card font-semibold text-ink shadow-[var(--shadow-card)]" : "text-muted hover:bg-card/90 hover:text-ink",
       )}
     >
       <span
@@ -67,7 +67,10 @@ function Sidebar({ pathname, inbox }: { pathname: string; inbox: number }) {
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col px-4 py-6 md:flex">
       <Link href="/" className="mb-7 flex items-center gap-2.5 px-2">
         <Logo />
-        <span className="title-serif text-[1.65rem] text-ink">Life Planner</span>
+        <span className="leading-none text-ink">
+          <span className="font-script text-[1.9rem] text-green-deep">Life</span>{" "}
+          <span className="title-serif text-[1.05rem] uppercase tracking-[0.18em]">Planner</span>
+        </span>
       </Link>
       <nav className="flex-1 space-y-5 overflow-y-auto pr-1">
         {NAV.map((g) => (
@@ -91,25 +94,44 @@ function Sidebar({ pathname, inbox }: { pathname: string; inbox: number }) {
         ))}
       </nav>
       <div className="pt-3">
-        <SideLink item={SETTINGS_ITEM} tone="sky" active={isActive(pathname, "/settings")} />
+        <SideLink item={SETTINGS_ITEM} tone="blue" active={isActive(pathname, "/settings")} />
       </div>
     </aside>
   );
 }
 
+/** Monogram crest: cream tile, green awning stripes, scalloped edge, script "E". */
 export function Logo({ size = 34 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
       <defs>
-        <linearGradient id="lp-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#CFE4CB" />
-          <stop offset="0.55" stopColor="#F8D6DA" />
-          <stop offset="1" stopColor="#FBE9B0" />
-        </linearGradient>
+        <clipPath id="lp-tile">
+          <rect width="64" height="64" rx="16" />
+        </clipPath>
       </defs>
-      <rect width="64" height="64" rx="20" fill="url(#lp-logo)" />
-      <circle cx="32" cy="32" r="18" fill="#fff" />
-      <path d="M18.5 24.5c6.5 3 6.5 12 0 15M45.5 24.5c-6.5 3-6.5 12 0 15" stroke="#8FB394" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <g clipPath="url(#lp-tile)">
+        <rect width="64" height="64" fill="#FFFCF5" />
+        {[0, 16, 32, 48].map((x) => (
+          <rect key={x} x={x} y="0" width="8" height="18" fill="#2F4F3C" />
+        ))}
+        {[4, 20, 36, 52].map((x) => (
+          <circle key={x} cx={x} cy="18" r="4" fill="#2F4F3C" />
+        ))}
+        {[12, 28, 44, 60].map((x) => (
+          <circle key={x} cx={x} cy="18" r="4" fill="#E8DFCC" />
+        ))}
+      </g>
+      <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="none" stroke="#E5DAC6" />
+      <text
+        x="32"
+        y="52"
+        textAnchor="middle"
+        fontSize="30"
+        fill="#2F4F3C"
+        style={{ fontFamily: "var(--font-pinyon), 'Pinyon Script', cursive" }}
+      >
+        E
+      </text>
     </svg>
   );
 }
@@ -138,18 +160,18 @@ function BottomNav({ pathname, onMore, moreOpen }: { pathname: string; onMore: (
 
   return (
     <nav className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.6rem)] z-40 md:hidden">
-      <div className="grid grid-cols-5 rounded-[26px] border border-white/80 bg-white/80 p-1.5 shadow-[var(--shadow-lift)] backdrop-blur-xl">
+      <div className="grid grid-cols-5 rounded-[26px] border border-line bg-card/90 p-1.5 shadow-[var(--shadow-lift)] ">
         {tabs.map((t) => {
           const active = isActive(pathname, t.href) && !moreOpen;
           const Icon = t.icon;
           return (
             <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined}>
-              {tab(active, t.tone ?? "sage", <Icon size={21} strokeWidth={active ? 2.2 : 1.8} />, t.label)}
+              {tab(active, t.tone ?? "green", <Icon size={21} strokeWidth={active ? 2.2 : 1.8} />, t.label)}
             </Link>
           );
         })}
         <button onClick={onMore} aria-expanded={moreOpen}>
-          {tab(moreActive, "lavender", <MoreHorizontal size={21} />, "More")}
+          {tab(moreActive, "plum", <MoreHorizontal size={21} />, "More")}
         </button>
       </div>
     </nav>
@@ -160,7 +182,7 @@ function MoreSheet({ open, onClose, pathname, inbox }: { open: boolean; onClose:
   // One even grid, each tile tinted with its section's pastel.
   const items = [
     ...NAV.flatMap((g) => g.items.filter((i) => !PHONE_TABS.includes(i.href)).map((item) => ({ item, tone: g.tone }))),
-    { item: SETTINGS_ITEM, tone: "sky" as Tone },
+    { item: SETTINGS_ITEM, tone: "blue" as Tone },
   ];
 
   return (
@@ -190,7 +212,7 @@ function MoreSheet({ open, onClose, pathname, inbox }: { open: boolean; onClose:
             <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line" />
             <div className="mb-1 flex items-center justify-between">
               <p className="title-serif text-[1.8rem] text-ink">Everything else</p>
-              <button onClick={onClose} aria-label="Close" className="grid size-10 place-items-center rounded-full bg-white text-muted shadow-sm">
+              <button onClick={onClose} aria-label="Close" className="grid size-10 place-items-center rounded-full bg-card text-muted shadow-sm">
                 <X size={18} />
               </button>
             </div>
@@ -206,7 +228,7 @@ function MoreSheet({ open, onClose, pathname, inbox }: { open: boolean; onClose:
                     className={clsx(
                       "card relative flex flex-col items-center gap-2 px-2 py-3.5 text-[0.78rem] font-semibold text-ink transition active:scale-95",
                       TONE[tone].card,
-                      active && "ring-2 ring-white shadow-[var(--shadow-lift)]",
+                      active && "ring-2 ring-green-deep/30 shadow-[var(--shadow-lift)]",
                     )}
                   >
                     <span className={clsx("grid size-11 place-items-center rounded-full", TONE[tone].soft, TONE[tone].deep)}>

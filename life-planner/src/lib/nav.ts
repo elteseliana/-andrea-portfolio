@@ -27,7 +27,7 @@ export type NavGroup = { title: string; tone: Tone; items: NavItem[] };
 export const NAV: NavGroup[] = [
   {
     title: "Every day",
-    tone: "sage",
+    tone: "green",
     items: [
       { href: "/", label: "Today", icon: Sun },
       { href: "/plan", label: "Plan", icon: CalendarDays },
@@ -37,7 +37,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Grow",
-    tone: "lavender",
+    tone: "plum",
     items: [
       { href: "/habits", label: "Habits", icon: Grid3x3 },
       { href: "/routines", label: "Routines", icon: ListChecks },
@@ -48,7 +48,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Body",
-    tone: "blush",
+    tone: "rose",
     items: [
       { href: "/training", label: "Training", icon: Dumbbell },
       { href: "/nutrition", label: "Nutrition", icon: Salad },
@@ -56,7 +56,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "Work & money",
-    tone: "butter",
+    tone: "gold",
     items: [
       { href: "/money", label: "Money", icon: Wallet },
       { href: "/bread-club", label: "Bread Club", icon: Croissant },
@@ -67,7 +67,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 
-export const SETTINGS_ITEM: NavItem = { href: "/settings", label: "Settings", icon: Settings, tone: "sky" };
+export const SETTINGS_ITEM: NavItem = { href: "/settings", label: "Settings", icon: Settings, tone: "blue" };
 
 /** The four tabs on the phone's bottom bar (the fifth is "More"). */
 export const PHONE_TABS = ["/", "/plan", "/habits", "/nutrition"];
@@ -79,7 +79,7 @@ export const ALL_ITEMS: NavItem[] = [
 ];
 
 export function toneFor(href: string): Tone {
-  return ALL_ITEMS.find((i) => i.href === href)?.tone ?? "sage";
+  return ALL_ITEMS.find((i) => i.href === href)?.tone ?? "green";
 }
 
 export function isActive(pathname: string, href: string) {

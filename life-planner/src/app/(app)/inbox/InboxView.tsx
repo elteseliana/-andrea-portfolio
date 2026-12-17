@@ -27,12 +27,12 @@ export function InboxView() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Inbox" emoji="🪶" subtitle="Everything you caught. Give each one a home." />
+      <PageHeader title="Inbox" subtitle="Everything you caught. Give each one a home." />
 
       {items.length === 0 && !inbox.isLoading ? (
-        <Card tone="blush">
+        <Card tone="rose">
           <EmptyState
-            tone="blush"
+            tone="rose"
             icon={<Inbox size={22} />}
             title="Inbox zero"
             line="Type anything in the box at the top — “dentist Tue 4pm”, “email Rachel about the site” — and it lands here."
@@ -105,25 +105,25 @@ function InboxCard({
         <p dir="auto" className="min-w-0 flex-1 pt-1 text-[0.98rem] text-ink">
           {item.text}
         </p>
-        <button aria-label="Delete" onClick={onDone} className="grid size-9 place-items-center rounded-full text-faint hover:bg-blush-soft hover:text-blush-deep">
+        <button aria-label="Delete" onClick={onDone} className="grid size-9 place-items-center rounded-full text-faint hover:bg-rose-soft hover:text-rose-deep">
           <Trash2 size={16} />
         </button>
       </div>
       {item.parsed_date && (
-        <Chip className="mt-1.5 bg-sage-soft text-sage-deep">
+        <Chip className="mt-1.5 bg-green-soft text-green-deep">
           <CalendarClock size={12} /> {friendlyDay(item.parsed_date)}
           {item.parsed_time && ` · ${shortTime(item.parsed_time)}`}
         </Chip>
       )}
 
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <ModeBtn tone="sage" active={mode === "day"} onClick={() => setMode(mode === "day" ? null : "day")} icon={<CalendarPlus size={16} />}>
+        <ModeBtn tone="green" active={mode === "day"} onClick={() => setMode(mode === "day" ? null : "day")} icon={<CalendarPlus size={16} />}>
           Task on a day
         </ModeBtn>
-        <ModeBtn tone="sky" active={mode === "calendar"} onClick={() => setMode(mode === "calendar" ? null : "calendar")} icon={<CalendarClock size={16} />}>
+        <ModeBtn tone="blue" active={mode === "calendar"} onClick={() => setMode(mode === "calendar" ? null : "calendar")} icon={<CalendarClock size={16} />}>
           Calendar
         </ModeBtn>
-        <ModeBtn tone="lavender" active={mode === "project"} onClick={() => setMode(mode === "project" ? null : "project")} icon={<FolderPlus size={16} />}>
+        <ModeBtn tone="plum" active={mode === "project"} onClick={() => setMode(mode === "project" ? null : "project")} icon={<FolderPlus size={16} />}>
           Project
         </ModeBtn>
       </div>
@@ -151,7 +151,7 @@ function InboxCard({
                         onClick={() => setDate(d)}
                         className={clsx(
                           "min-h-9 rounded-full px-3 text-xs font-semibold",
-                          d === date ? "bg-sage-deep text-white" : "bg-mist text-ink",
+                          d === date ? "bg-green-deep text-[#fffcf5]" : "bg-mist text-ink",
                         )}
                       >
                         {friendlyDay(d).replace(/ \d+ \w+$/, "")}
@@ -180,7 +180,7 @@ function InboxCard({
                       <button
                         key={m}
                         onClick={() => setDuration(m)}
-                        className={clsx("min-h-9 flex-1 rounded-full text-xs font-semibold", m === duration ? "bg-sage-deep text-white" : "bg-mist")}
+                        className={clsx("min-h-9 flex-1 rounded-full text-xs font-semibold", m === duration ? "bg-green-deep text-[#fffcf5]" : "bg-mist")}
                       >
                         {m < 60 ? `${m} min` : `${m / 60} h`}
                       </button>
@@ -194,7 +194,7 @@ function InboxCard({
                 <div className="space-y-2">
                   <div className="flex flex-wrap gap-1.5">
                     {projects.map((p) => (
-                      <button key={p.id} dir="auto" onClick={() => toProject(p)} className="min-h-9 rounded-full bg-mist px-3 text-sm font-medium hover:bg-sage-soft">
+                      <button key={p.id} dir="auto" onClick={() => toProject(p)} className="min-h-9 rounded-full bg-mist px-3 text-sm font-medium hover:bg-green-soft">
                         {p.name}
                       </button>
                     ))}
@@ -230,10 +230,10 @@ function InboxCard({
   );
 }
 
-const MODE_TONE: Record<"sage" | "sky" | "lavender", { on: string; off: string }> = {
-  sage: { on: "bg-sage-deep text-white", off: "bg-sage-soft text-sage-deep" },
-  sky: { on: "bg-sky-deep text-white", off: "bg-sky-soft text-sky-deep" },
-  lavender: { on: "bg-lavender-deep text-white", off: "bg-lavender-soft text-lavender-deep" },
+const MODE_TONE: Record<"green" | "blue" | "plum", { on: string; off: string }> = {
+  green: { on: "bg-green-deep text-[#fffcf5]", off: "bg-green-soft text-green-deep" },
+  blue: { on: "bg-blue-deep text-[#fffcf5]", off: "bg-blue-soft text-blue-deep" },
+  plum: { on: "bg-plum-deep text-[#fffcf5]", off: "bg-plum-soft text-plum-deep" },
 };
 
 function ModeBtn({
@@ -291,8 +291,8 @@ function Projects({ t }: { t: ReturnType<typeof useTasks> }) {
         </form>
       )}
       {t.projects.length === 0 ? (
-        <Card tone="lavender">
-          <EmptyState tone="lavender" icon={<FolderPlus size={22} />} title="No projects yet" line="Group related tasks — “Bread Club website”, “Bagrut prep” — and file Inbox thoughts into them." />
+        <Card tone="plum">
+          <EmptyState tone="plum" icon={<FolderPlus size={22} />} title="No projects yet" line="Group related tasks — “Bread Club website”, “Bagrut prep” — and file Inbox thoughts into them." />
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -302,7 +302,7 @@ function Projects({ t }: { t: ReturnType<typeof useTasks> }) {
             return (
               <Card
                 key={p.id}
-                tone="lavender"
+                tone="plum"
                 title={<span dir="auto">{p.name}</span>}
                 action={
                   <span className="flex items-center gap-1">

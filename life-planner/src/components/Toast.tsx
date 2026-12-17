@@ -34,9 +34,9 @@ export function ToastHost() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 500, damping: 32 }}
-            className="pointer-events-auto flex items-center gap-3 rounded-full border border-white bg-white/90 px-4 py-2.5 text-sm font-medium text-ink shadow-[var(--shadow-lift)] backdrop-blur-xl"
+            className="pointer-events-auto flex items-center gap-3 rounded-full border border-line bg-card/90 px-4 py-2.5 text-sm font-medium text-ink shadow-[var(--shadow-lift)] "
           >
-            <span className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-sage to-sage-deep text-white">
+            <span className="grid size-6 place-items-center rounded-full bg-green-deep text-[#fffcf5]">
               <Check size={13} strokeWidth={3} />
             </span>
             <span dir="auto">{t.text}</span>
@@ -46,7 +46,7 @@ export function ToastHost() {
                   t.action!.run();
                   setItems((s) => s.filter((x) => x.id !== t.id));
                 }}
-                className="rounded-full bg-blush-soft px-2.5 py-0.5 font-semibold text-blush-deep"
+                className="rounded-full bg-rose-soft px-2.5 py-0.5 font-semibold text-rose-deep"
               >
                 {t.action.label}
               </button>

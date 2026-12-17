@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Tutoring" };
 export default function Page() {
   return (
     <ComingSoon
-      tone="butter"
+      tone="gold"
       title="Tutoring"
       phase={4}
       subtitle="Students, sessions and who still owes you."

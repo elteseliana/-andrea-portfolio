@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Weekly Reset" };
 export default function Page() {
   return (
     <ComingSoon
-      tone="sage"
+      tone="green"
       title="Weekly Reset"
       phase={2}
       subtitle="Sunday: look back, then set up the week."

@@ -1,51 +1,53 @@
 @import "tailwindcss";
 
-/* ── Soft & dreamy palette ─────────────────────────────────────────────
-   Pastels on warm cream. Each has -soft (backgrounds) and -deep (text/icons). */
+/* ── Preppy watercolour palette ──────────────────────────────────────────
+   Cream linen paper, hunter green, dusty rose, antique gold, plum, periwinkle.
+   Each colour has -soft (washes) and -deep (text / icons). */
 @theme {
-  --color-paper: #fbf8f4;
-  --color-card: #ffffff;
-  --color-line: #eee8e1;
-  --color-mist: #f5f0ea;
+  --color-paper: #f6f0e4;
+  --color-card: #fffcf5;
+  --color-line: #e5dac6;
+  --color-mist: #efe7d7;
 
-  --color-ink: #3b3650;
-  --color-muted: #827c93;
-  --color-faint: #ada8ba;
+  --color-ink: #2b2c2a;
+  --color-muted: #736b5f;
+  --color-faint: #a89e8e;
 
-  --color-sage: #8fb394;
-  --color-sage-soft: #e7f0e4;
-  --color-sage-deep: #4f7356;
-  --color-sage-ink: #3f5e45;
+  --color-green: #8ea889;
+  --color-green-soft: #e3eadb;
+  --color-green-deep: #2f4f3c;
+  --color-green-ink: #223a2c;
 
-  --color-blush: #f0b8be;
-  --color-blush-soft: #fcebec;
-  --color-blush-deep: #b4606d;
+  --color-rose: #d595a0;
+  --color-rose-soft: #f6e1e2;
+  --color-rose-deep: #a24d5d;
 
-  --color-butter: #f6df84;
-  --color-butter-soft: #fff7da;
-  --color-butter-deep: #9c7a1c;
+  --color-gold: #cfa756;
+  --color-gold-soft: #f4ead0;
+  --color-gold-deep: #8a6a24;
 
-  --color-lavender: #bdb3e6;
-  --color-lavender-soft: #efecfa;
-  --color-lavender-deep: #6c60a6;
+  --color-plum: #a0688a;
+  --color-plum-soft: #efe1ea;
+  --color-plum-deep: #6d2f52;
 
-  --color-sky: #a9cde6;
-  --color-sky-soft: #e6f1f9;
-  --color-sky-deep: #4a7b9d;
+  --color-blue: #8b9fd3;
+  --color-blue-soft: #e3e8f6;
+  --color-blue-deep: #3f5694;
 
   /* calendar categories */
-  --color-cat-school: #4a7b9d;
-  --color-cat-training: #4f7356;
-  --color-cat-business: #9c7a1c;
-  --color-cat-people: #b4606d;
-  --color-cat-rest: #6c60a6;
+  --color-cat-school: #3f5694;
+  --color-cat-training: #2f4f3c;
+  --color-cat-business: #8a6a24;
+  --color-cat-people: #a24d5d;
+  --color-cat-rest: #6d2f52;
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: var(--font-pinyon), "Pinyon Script", cursive;
 
-  --radius-card: 24px;
-  --shadow-card: 0 1px 2px rgb(59 54 80 / 0.03), 0 8px 28px rgb(120 100 140 / 0.08);
-  --shadow-lift: 0 4px 10px rgb(59 54 80 / 0.06), 0 18px 40px rgb(120 100 140 / 0.16);
+  --radius-card: 20px;
+  --shadow-card: 0 1px 1px rgb(80 60 30 / 0.04), 0 6px 22px rgb(80 60 30 / 0.07);
+  --shadow-lift: 0 3px 8px rgb(80 60 30 / 0.08), 0 16px 40px rgb(80 60 30 / 0.14);
 }
 
 @layer base {
@@ -59,12 +61,12 @@
     font-family: var(--font-sans);
     overscroll-behavior-y: none;
     overflow-x: clip;
-    /* soft glows: sage top-left, blush top-right, butter low-left, lavender low-right */
+    /* watercolour washes + a faint linen weave */
     background-image:
-      radial-gradient(38rem 28rem at -8% -6%, rgb(207 228 203 / 0.75), transparent 70%),
-      radial-gradient(34rem 26rem at 108% 0%, rgb(250 214 218 / 0.7), transparent 70%),
-      radial-gradient(30rem 24rem at 0% 100%, rgb(255 240 190 / 0.55), transparent 70%),
-      radial-gradient(32rem 26rem at 100% 100%, rgb(226 220 247 / 0.6), transparent 70%);
+      radial-gradient(34rem 24rem at -6% -4%, rgb(196 214 186 / 0.55), transparent 70%),
+      radial-gradient(30rem 22rem at 106% 2%, rgb(240 200 204 / 0.5), transparent 70%),
+      radial-gradient(28rem 22rem at 100% 100%, rgb(200 208 238 / 0.45), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 .5h6M.5 0v6' stroke='%23b9a98a' stroke-opacity='.055'/%3E%3C/svg%3E");
     background-attachment: fixed;
   }
   input,
@@ -88,28 +90,53 @@
     }
   }
   ::selection {
-    background: var(--color-blush);
+    background: var(--color-rose);
     color: var(--color-ink);
   }
 }
 
 @layer components {
   .card {
-    background: rgb(255 255 255 / 0.82);
-    border: 1px solid rgb(255 255 255 / 0.9);
+    background-color: var(--color-card);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
   }
-  /* pastel tints for cards */
-  .tone-sage { background: linear-gradient(150deg, #f1f7ef, #ffffffd9 70%); }
-  .tone-blush { background: linear-gradient(150deg, #fdf0f1, #ffffffd9 70%); }
-  .tone-butter { background: linear-gradient(150deg, #fffaea, #ffffffd9 70%); }
-  .tone-lavender { background: linear-gradient(150deg, #f4f1fc, #ffffffd9 70%); }
-  .tone-sky { background: linear-gradient(150deg, #eef6fb, #ffffffd9 70%); }
-  .dreamy {
-    background: linear-gradient(125deg, #dcebd8 0%, #f8dfe2 52%, #fbefc4 100%);
+  /* Tinted cards: a little cabana-stripe band across the top, like an awning. */
+  .tone-green,
+  .tone-rose,
+  .tone-gold,
+  .tone-plum,
+  .tone-blue {
+    background-image: repeating-linear-gradient(90deg, var(--stripe) 0 7px, transparent 7px 14px);
+    background-size: 100% 6px;
+    background-repeat: no-repeat;
+  }
+  .tone-green { --stripe: #a9bfa3; }
+  .tone-rose { --stripe: #e6b4bb; }
+  .tone-gold { --stripe: #e2c789; }
+  .tone-plum { --stripe: #c9a0b9; }
+  .tone-blue { --stripe: #b3c0e4; }
+
+  /* Green & cream awning stripes with a scalloped edge. */
+  .awning {
+    background: repeating-linear-gradient(90deg, #2f4f3c 0 22px, #f6f0e4 22px 44px);
+  }
+  .scallops {
+    height: 14px;
+    background: radial-gradient(circle at 11px 0, #2f4f3c 10.5px, transparent 11px) 0 0 / 44px 14px repeat-x,
+      radial-gradient(circle at 33px 0, #e8dfcc 10.5px, transparent 11px) 0 0 / 44px 14px repeat-x;
+  }
+  .font-script {
+    font-family: var(--font-script);
+    font-weight: 400;
+  }
+  /* Double-rule stationery frame */
+  .frame {
+    box-shadow:
+      inset 0 0 0 5px var(--color-card),
+      inset 0 0 0 6px var(--color-line),
+      var(--shadow-card);
   }
   .title-serif {
     font-family: var(--font-serif);
@@ -120,7 +147,7 @@
     width: 100%;
     border-radius: 16px;
     border: 1px solid var(--color-line);
-    background: rgb(255 255 255 / 0.9);
+    background: var(--color-card);
     padding: 0.65rem 0.85rem;
     outline: none;
     transition:
@@ -128,8 +155,8 @@
       box-shadow 0.15s;
   }
   .field:focus {
-    border-color: var(--color-sage);
-    box-shadow: 0 0 0 4px rgb(143 179 148 / 0.22);
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 4px rgb(47 79 60 / 0.14);
   }
   .label {
     display: block;
