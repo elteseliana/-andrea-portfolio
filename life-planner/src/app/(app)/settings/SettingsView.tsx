@@ -1,7 +1,8 @@
 "use client";
-import { CalendarDays, Croissant, Download, ExternalLink, Flame, HeartPulse, Hourglass, Link2, LogOut, RefreshCw, Wallet } from "lucide-react";
+import { Croissant, Download, ExternalLink, Flame, HeartPulse, Hourglass, Link2, LogOut, RefreshCw, Wallet } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { clearDeviceCache } from "@/components/Providers";
+import { CalendarSettings } from "./CalendarSettings";
 import { toast } from "@/components/Toast";
 import { Button, Card, Chip, PageHeader, Toggle } from "@/components/ui";
 import { cycleDay, formatDay } from "@/lib/dates";
@@ -9,6 +10,8 @@ import { LINKS } from "@/lib/defaults";
 import { exportCSV, exportJSON } from "@/lib/exportData";
 import { useSettings } from "@/lib/db";
 import { useLiveRate } from "@/lib/rate";
+import { useShabbat } from "@/lib/calendar";
+import { nextWindow } from "@/lib/shabbat";
 import { supabase } from "@/lib/supabase/client";
 import type { BreadPrices } from "@/lib/types";
 
@@ -21,6 +24,17 @@ function Row({ title, hint, children }: { title: ReactNode; hint?: ReactNode; ch
       </div>
       <div className="shrink-0 sm:w-56">{children}</div>
     </div>
+  );
+}
+
+function NextShabbat() {
+  const w = nextWindow(useShabbat());
+  if (!w) return null;
+  return (
+    <p className="pt-3 text-sm text-muted">
+      Next: <span className="font-semibold text-gold-deep">{w.title}</span> · candles {formatDay(w.date, { day: undefined, month: undefined })} {w.candles} · havdalah{" "}
+      {w.havdalah} <span className="text-faint">(Ra&apos;anana)</span>
+    </p>
   );
 }
 
@@ -133,6 +147,7 @@ export function SettingsView() {
           checked={s.shabbat_mode}
           onChange={(v) => update({ shabbat_mode: v })}
         />
+        <NextShabbat />
       </Card>
 
       <Card tone="rose" icon={<Hourglass size={15} />} title="Countdowns">
@@ -206,19 +221,7 @@ export function SettingsView() {
         </div>
       </Card>
 
-      <Card tone="blue" icon={<CalendarDays size={15} />} title="Google Calendar">
-        <div className="flex items-start gap-3">
-          <div className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-blue-deep shadow-sm">
-            <CalendarDays size={20} />
-          </div>
-          <div className="text-sm">
-            <p className="font-medium text-ink">{email ?? "Signed in with Google"}</p>
-            <p className="mt-0.5 text-muted">
-              Calendar access was granted when you signed in. Choosing your main and family calendars arrives with sync in Phase 2.
-            </p>
-          </div>
-        </div>
-      </Card>
+      <CalendarSettings email={email} />
 
       <Card tone="plum" icon={<Link2 size={15} />} title="Links">
         <div className="flex flex-wrap gap-2">

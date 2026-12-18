@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useRows } from "@/lib/db";
 import { ALL_ITEMS, NAV, PHONE_TABS, SETTINGS_ITEM, isActive, type NavItem } from "@/lib/nav";
+import { CalendarSync } from "./CalendarSync";
 import { OnlineBadge } from "./OnlineBadge";
 import { QuickCapture } from "./QuickCapture";
 import { TONE, type Tone } from "./ui";
@@ -254,6 +255,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-dvh">
+      <CalendarSync />
       <Sidebar pathname={pathname} inbox={inbox} />
       <div className="min-w-0 flex-1">
         <div className="mx-auto w-full max-w-5xl px-4 pb-32 pt-[calc(env(safe-area-inset-top)+0.75rem)] md:px-8 md:pb-12 md:pt-6">

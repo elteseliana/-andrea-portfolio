@@ -22,6 +22,8 @@ export type Filter = {
   order?: { column: string; ascending?: boolean }[];
 };
 type Op =
+  | { table: string; op: "insert"; rows: Row[] }
+  | { table: string; op: "update"; rows: Row[] }
   | { table: string; op: "upsert"; rows: Row[] }
   | { table: string; op: "delete"; ids: string[] };
 
@@ -30,7 +32,18 @@ const pk = (table: string) => PK[table] ?? "id";
 
 async function runOp(v: Op) {
   const db = supabase();
-  if (v.op === "upsert") {
+  if (v.op === "insert") {
+    // ignoreDuplicates: a queued insert that is retried after it already landed does no harm.
+    const { error } = await db.from(v.table).upsert(v.rows, { onConflict: pk(v.table), ignoreDuplicates: true });
+    if (error) throw error;
+  } else if (v.op === "update") {
+    // A patch only touches the columns it names (an upsert would need every required column).
+    for (const row of v.rows) {
+      const { [pk(v.table)]: id, ...patch } = row;
+      const { error } = await db.from(v.table).update(patch).eq(pk(v.table), id as string);
+      if (error) throw error;
+    }
+  } else if (v.op === "upsert") {
     const { error } = await db.from(v.table).upsert(v.rows, { onConflict: pk(v.table) });
     if (error) throw error;
   } else {
@@ -110,6 +123,8 @@ export function useSave<T extends Row = Row>(table: string) {
   const qc = useQueryClient();
   const m = useMutation({
     mutationKey: ["db", table],
+    // One queue for every write, so an offline "add" always lands before its later "edit".
+    scope: { id: "db" },
     mutationFn: runOp,
     onMutate: async (v: Op) => {
       await qc.cancelQueries({ queryKey: ["rows", v.table] });
@@ -124,14 +139,24 @@ export function useSave<T extends Row = Row>(table: string) {
   });
 
   return {
-    /** Insert or update. Rows without an id get a fresh one. Returns the saved rows. */
+    /**
+     * Rows without an id are added (they get a fresh id); rows with an id are edits to existing rows.
+     * Returns the saved rows.
+     */
     save: (rows: Partial<T> | Partial<T>[]) => {
-      const list = (Array.isArray(rows) ? rows : [rows]).map((r) =>
-        table === "settings" || r.id ? r : { ...r, id: crypto.randomUUID() },
-      ) as Row[];
-      m.mutate({ table, op: "upsert", rows: list });
-      return list as T[];
+      const list = (Array.isArray(rows) ? rows : [rows]) as Row[];
+      if (table === "settings") {
+        m.mutate({ table, op: "upsert", rows: list });
+        return list as T[];
+      }
+      const added = list.filter((r) => !r.id).map((r) => ({ ...r, id: crypto.randomUUID() }));
+      const edits = list.filter((r) => r.id);
+      if (added.length) m.mutate({ table, op: "insert", rows: added });
+      if (edits.length) m.mutate({ table, op: "update", rows: edits });
+      return [...added, ...edits] as T[];
     },
+    /** Put back rows that were just deleted (for Undo). */
+    restore: (rows: Partial<T>[]) => m.mutate({ table, op: "insert", rows: rows as Row[] }),
     remove: (ids: string | string[]) =>
       m.mutate({ table, op: "delete", ids: Array.isArray(ids) ? ids : [ids] }),
     pending: m.isPending,

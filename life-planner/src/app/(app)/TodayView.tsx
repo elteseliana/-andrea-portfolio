@@ -1,17 +1,24 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, Car, Footprints, Inbox, ListTodo, Star } from "lucide-react";
+import { CalendarDays, CalendarX2, Car, Footprints, Inbox, ListTodo, Star } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
+import { DayAgenda } from "@/components/calendar/DayAgenda";
+import { EventSheet } from "@/components/calendar/EventSheet";
+import { TaskSheet } from "@/components/calendar/TaskSheet";
+import { PrepForSunday, ShabbatBanner } from "@/components/ShabbatCards";
 import { Countdown } from "@/components/Countdown";
 import { FlowerVase } from "@/components/Illustrations";
 import { AddTask, TaskRow } from "@/components/TaskRow";
 import { toast } from "@/components/Toast";
 import { Card, EmptyState, IconBubble, Progress } from "@/components/ui";
 import { celebrateFrom } from "@/lib/celebrate";
-import { formatDay, greeting, todayISO } from "@/lib/dates";
+import { useCalendarEvents, useEventCategories, useShabbat } from "@/lib/calendar";
+import { addDays, formatDay, greeting, todayISO } from "@/lib/dates";
+import { buildItems, onDate } from "@/lib/planItems";
 import { useRows, useSettings } from "@/lib/db";
 import { newTask, useTasks } from "@/lib/tasks";
-import type { Task } from "@/lib/types";
+import type { CalEvent, Task } from "@/lib/types";
 
 /** Little progress ring for the header card. */
 function Ring({ value }: { value: number }) {
@@ -95,6 +102,13 @@ export function TodayView() {
   const { settings } = useSettings();
   const { tasks, project, saveTask, removeTask, loading } = useTasks();
   const inbox = useRows<{ id: string }>("inbox_items").data?.length ?? 0;
+  const cal = useCalendarEvents(today, addDays(today, 2));
+  const cats = useEventCategories();
+  const shabbat = useShabbat();
+  const items = buildItems(cal.events, tasks, (e) => cats.categoryOf(e));
+  const dayItems = onDate(items, today).filter((i) => i.kind === "event" || i.start || i.task?.on_calendar);
+  const [editing, setEditing] = useState<Partial<Task> | null>(null);
+  const [event, setEvent] = useState<CalEvent | null>(null);
 
   const todays = tasks.filter((t) => t.date === today);
   const overdue = tasks.filter((t) => t.date && t.date < today && !t.done);
@@ -131,6 +145,7 @@ export function TodayView() {
 
   return (
     <div className="space-y-4">
+      <ShabbatBanner windows={shabbat} />
       <Hero done={doneCount} total={todays.length} top3={top3.length} inbox={inbox} />
 
       {/* countdowns */}
@@ -197,16 +212,47 @@ export function TodayView() {
         </div>
 
         <div className="space-y-4">
-          <Card tone="blue" icon={<CalendarDays size={15} />} title="Calendar">
-            <EmptyState
-              tone="blue"
-              icon={<CalendarDays size={22} />}
-              title="Calendar is next"
-              line="Your Google Calendar day shows up here once sync is switched on in Phase 2."
-            />
+          <Card
+            tone="blue"
+            icon={<CalendarDays size={15} />}
+            title="Your day"
+            action={
+              <Link href="/plan?view=day" className="rounded-full bg-card/90 px-2.5 py-0.5 text-xs font-semibold text-blue-deep">
+                Plan
+              </Link>
+            }
+          >
+            {!cal.connected ? (
+              <div className="flex items-start gap-2.5 py-1 text-sm text-muted">
+                <CalendarX2 size={17} className="mt-0.5 shrink-0 text-blue-deep" />
+                <p>Google Calendar isn&apos;t connected yet — sign out and back in with Google (Settings) to see your day here.</p>
+              </div>
+            ) : dayItems.length === 0 ? (
+              <EmptyState
+                tone="blue"
+                icon={<CalendarDays size={22} />}
+                title={cal.loading ? "Loading…" : "A clear day"}
+                line={cal.loading ? "Fetching your calendar." : "Nothing in your calendar today. Tap Plan to block out some time."}
+              />
+            ) : (
+              <DayAgenda
+                date={today}
+                items={dayItems}
+                onOpen={(i) => (i.kind === "task" ? setEditing(i.task!) : setEvent(i.event!))}
+                onToggle={(i, el) => {
+                  const done = !i.task!.done;
+                  change(i.task!, { done, done_at: done ? new Date().toISOString() : null });
+                  if (done) onDone(i.task!, el);
+                }}
+              />
+            )}
+            {cal.error && <p className="mt-2 text-xs text-rose-deep">Couldn&apos;t refresh from Google just now.</p>}
           </Card>
+          <PrepForSunday windows={shabbat} sundayItems={onDate(items, addDays(today, 2))} />
         </div>
       </div>
+      <TaskSheet task={editing} onClose={() => setEditing(null)} />
+      <EventSheet event={event} onClose={() => setEvent(null)} />
     </div>
   );
 }

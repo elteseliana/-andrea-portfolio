@@ -35,4 +35,11 @@ export const LINKS = {
 };
 
 /** Every table that holds your data — used by Export. Later phases add to this list. */
-export const USER_TABLES = ["settings", "projects", "tasks", "inbox_items"] as const;
+export const USER_TABLES = [
+  "settings",
+  "projects",
+  "tasks",
+  "inbox_items",
+  "event_categories",
+  "weekly_reviews",
+] as const;

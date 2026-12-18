@@ -52,6 +52,9 @@ export type Task = {
   done_at: string | null;
   on_calendar: boolean;
   gcal_event_id: string | null;
+  gcal_etag?: string | null;
+  gcal_sig?: string | null;
+  updated_at?: string;
   sort: number;
   created_at?: string;
 };
@@ -64,3 +67,47 @@ export type InboxItem = {
   parsed_time: string | null;
   created_at: string;
 };
+
+/** Which Google calendars the planner uses (stored in settings.calendars). */
+export type CalendarPrefs = {
+  /** The one calendar the app may write to. "primary" = your main Google calendar. */
+  main?: string;
+  /** Your family's "Eliana" calendar — read only, never written to. */
+  family?: string | null;
+  /** Extra calendars to show (read only). */
+  extra?: string[];
+};
+
+/** A Google Calendar event, as the planner shows it. */
+export type CalEvent = {
+  id: string;
+  calendarId: string;
+  title: string;
+  date: string; // YYYY-MM-DD (Israel time)
+  endDate: string; // last day it covers
+  start: string | null; // "HH:MM", null when all-day
+  end: string | null;
+  allDay: boolean;
+  location: string | null;
+  link: string | null;
+  /** The series id for recurring events, else the event id. Used for your colour choice. */
+  seriesKey: string;
+  recurring: boolean;
+  /** Set when the planner created this event for one of your tasks. */
+  taskId: string | null;
+  /** True when the app must not change it (family calendar, extra calendars, anything it didn't create). */
+  readOnly: boolean;
+  source: "main" | "family" | "extra";
+  colorId: string | null;
+};
+
+export type WeeklyReview = {
+  id: string;
+  week_start: string;
+  wins: string | null;
+  hard: string | null;
+  focus: string | null;
+  completed: boolean;
+};
+
+export type EventCategory = { id: string; key: string; category: Category };
